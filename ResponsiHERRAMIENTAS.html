@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HERRAMINETAS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background:rgb(211, 217, 224);
+      color: #000000;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #4970ddc2;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #263e8f;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+
+    nav button:hover {
+      background: #0d7481;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .content {
+      display: none;
+      max-width: 600px;
+      text-align: center;
+      background: rgb(255, 255, 255);
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .content.active {
+      display: block;
+    }
+
+    .content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #3e48d8;
+      color: white;
+    }
+
+    /* Responsividad */
+    @media (max-width: 600px) {
+      nav button {
+        flex: 1 1 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>HERRAMIENTAS DE EVALUACION DE ACCESIBILIDAD</h1>
+  </header>
+
+  <nav>
+    <button onclick="mostrarContenido('opcion1')">¿QUE SON?</button>
+    <button onclick="mostrarContenido('opcion2')">Herramientas de Evaluación Automática</button>
+    <button onclick="mostrarContenido('opcion3')">Herramientas para Pruebas Manuales</button>
+  </nav>
+
+  <main>
+    <div id="opcion1" class="content active">
+      <h2>¿QUE SON?</h2>
+      <p>Las herramientas de evaluación de accesibilidad son recursos utilizados para analizar si un sitio web, aplicación, documento o entorno digital cumple con los estándares establecidos, 
+        principalmente las Pautas de Accesibilidad para el Contenido Web (WCAG),
+         normas asociadas a la Ley de Discapacidad, los principios POUR (Perceptible, Operable, Comprensible y Robusto) y otros lineamientos internacionales.
+          Estas herramientas apoyan a diseñadores, desarrolladores, testers y docentes para identificar problemas que podrían impedir que personas con discapacidad naveguen o utilicen correctamente un producto digital.</p>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRW6w5Ljv2XfQuL7d8V5mhVUC69yOd37bey4g&s" alt="Montañas">
+    </div>
+
+
+
+    <div id="opcion2" class="content">
+      <h2>WAVE (Web Accessibility Evaluation Tools)</h2>
+    <h3>Descripción y Uso:</h3>
+    <p>
+        Desarrollada por WebAIM, WAVE es una herramienta muy visual que superpone iconos 
+        directamente sobre la página web para indicar errores (como la falta de texto alternativo), 
+        alertas (posibles problemas que requieren revisión humana), características de accesibilidad 
+        (como encabezados y enlaces), y elementos estructurales.
+    </p>
+
+    <h3>Características:</h3>
+    <ul>
+        <li>Proporciona retroalimentación visual instantánea sobre problemas de contraste y áreas con errores.</li>
+        <li>Muestra cómo un lector de pantalla interpreta la estructura de la página.</li>
+        <li>Ofrece una vista detallada de los errores y alertas, con pestañas para ver la estructura, el contraste y el uso de ARIA.</li>
+        <li>Disponible como herramienta en línea gratuita (introduciendo una URL) y como extensión para navegadores Chrome y Firefox.</li>
+    </ul>
+
+    <h3>Limitaciones:</h3>
+    <p>
+        Se centra en problemas automáticos y no puede verificar la usabilidad o el contexto 
+        completo, lo cual requiere pruebas manuales.
+    </p>
+
+
+    <h2>Lighthouse de Chrome</h2>
+    <h3>Descripción y Uso:</h3>
+    <p>
+        Integrada en las Herramientas para desarrolladores de Google Chrome, Lighthouse es 
+        una herramienta de auditoría de código abierto que evalúa el rendimiento, la 
+        accesibilidad, las mejores prácticas, SEO y PWA (Progressive Web Apps).
+    </p>
+
+    <h3>Características:</h3>
+    <ul>
+        <li>Genera un informe detallado con una puntuación general de accesibilidad y sugerencias específicas para mejorar.</li>
+        <li>Identifica problemas como la falta de atributos alt, etiquetas label vacías o problemas de relación de contraste.</li>
+        <li>Ideal para integrarse en flujos de trabajo de desarrollo y pruebas automatizadas gracias a su naturaleza de código abierto.</li>
+    </ul>
+
+    <h3>Limitaciones:</h3>
+    <p>
+        Como herramienta automática, solo detecta aproximadamente el 50% de los posibles errores de accesibilidad.
+    </p>
+
+
+    <h2>axe DevTools / ARC Toolkit</h2>
+    <h3>Descripción y Uso:</h3>
+    <p>
+        Estas herramientas, disponibles como extensiones de navegador gratuitas y versiones 
+        empresariales (de Deque Systems y TPGi respectivamente), son reconocidas por su 
+        precisión y por no generar "falsos positivos".
+    </p>
+
+    <h3>Características:</h3>
+    <ul>
+        <li>Se integran en las herramientas de desarrollo del navegador, ofreciendo una lista estructurada de problemas clasificada por gravedad.</li>
+        <li>Se basan en reglas de accesibilidad establecidas por el W3C.</li>
+        <li>Ofrecen una guía detallada sobre cómo solucionar los problemas identificados.</li>
+        <li>Accessibility Insights for Web (de Microsoft, que utiliza axe-core internamente) ofrece una función llamada "FastPass" para una revisión rápida y guiada.</li>
+    </ul>
+
+    <h3>Limitaciones:</h3>
+    <p>
+        Requieren que el usuario abra las herramientas de desarrollo del navegador para 
+        ejecutar el análisis, lo que puede ser menos intuitivo para usuarios no técnicos 
+        que la interfaz visual de WAVE.
+    </p>
+      <img src="https://elminimoviable.es/wp-content/uploads/2022/12/herramientas-para-validar-accesibilidad-web.jpg" alt="Playa al atardecer">
+    </div>
+
+
+
+    <div id="opcion3" class="content">
+
+    <h2>Lectores de pantalla (NVDA, JAWS, VoiceOver)</h2>
+    <h3>Descripción y Uso:</h3>
+    <p>
+        Estos programas leen el contenido de la pantalla en voz alta y son fundamentales para entender 
+        la experiencia de los usuarios ciegos o con discapacidades visuales graves.
+    </p>
+
+    <h3>Características:</h3>
+    <ul>
+        <li><strong>NVDA (NonVisual Desktop Access):</strong> Software gratuito y de código abierto para Windows. Es muy popular y ampliamente utilizado.</li>
+        <li><strong>JAWS (Job Access With Speech):</strong> Software comercial líder en el mercado para Windows, conocido por sus potentes funciones y su costo asociado.</li>
+        <li><strong>VoiceOver:</strong> Lector de pantalla integrado de forma nativa en los sistemas operativos de Apple (iOS y macOS).</li>
+    </ul>
+
+    <h3>Uso:</h3>
+    <p>
+        La prueba manual con estos lectores implica navegar por la página utilizando solo el teclado 
+        para verificar el orden de lectura, la claridad del contenido, la accesibilidad de los controles 
+        interactivos (formularios, menús, etc.) y la presencia de texto alternativo significativo.
+    </p>
+
+
+    <h2>Comprobadores de contraste de color (Color Contrast Analyzer)</h2>
+    <h3>Descripción y Uso:</h3>
+    <p>
+        Son herramientas esenciales para garantizar que el texto y los elementos visuales tengan 
+        un contraste suficiente con sus fondos, cumpliendo con los criterios de las WCAG (AA o AAA).
+    </p>
+
+    <h3>Características:</h3>
+    <ul>
+        <li>Permiten seleccionar colores del sitio web (con un "cuentagotas") y calculan automáticamente la relación de contraste.</li>
+        <li>Indican si la relación de contraste pasa o falla los diferentes niveles de las WCAG.</li>
+        <li>Disponibles como aplicaciones de escritorio gratuitas o extensiones de navegador.</li>
+    </ul>
+
+    <h3>Uso:</h3>
+    <p>
+        Se usan manualmente para verificar áreas que las herramientas automáticas podrían pasar por alto 
+        (como texto sobre imágenes con gradientes) y para ajustar la paleta de colores del diseño.
+    </p>
+
+
+    <h2>Navegación solo con teclado</h2>
+    <h3>Descripción y Uso:</h3>
+    <p>
+        Esta es la prueba manual más básica y crucial. Consiste en navegar por toda la interfaz 
+        utilizando únicamente el teclado, sin ratón.
+    </p>
+
+    <h3>Uso:</h3>
+    <p>
+        Permite verificar si todos los elementos interactivos (enlaces, botones, campos de formulario) 
+        son accesibles y si el foco del teclado es visible y sigue un orden lógico. Los usuarios que no 
+        pueden usar un ratón (incluidos muchos con discapacidades motoras o usuarios de lectores de 
+        pantalla) dependen enteramente de esta funcionalidad.
+    </p>
+      <img src="https://i.ytimg.com/vi/C4GIqWeywiI/maxresdefault.jpg" alt="Ciudad de noche">
+    </div>
+
+  
+  </main>
+
+  <footer>
+    <p>LUISA GLORIA BALTAZAR JUAREZ</p>
+  </footer>
+
+  <script>
+    function mostrarContenido(id) {
+      const contenidos = document.querySelectorAll('.content');
+      contenidos.forEach(c => c.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
